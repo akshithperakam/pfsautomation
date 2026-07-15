@@ -1,0 +1,43 @@
+{
+  "_comment": "CONFIRMED against the real record-layout PDF (PF26PAR.pdf, shipped inside PFREV26AR_nonQP.zip) and a real PFALL26AR.txt data file. This file has NO header row, ever -- it is a plain quoted-CSV data file whose 16 fields always appear in this exact order (see 'DATA RECORD' section of the PDF, COBOL positions 1-130). So unlike the CLFS parser this project started from, there is no header-scanning/sniffing step needed here -- position IS the mapping.",
+
+  "field_order": [
+    "calendar_year",
+    "carrier_number",
+    "locality",
+    "procedure_code",
+    "modifier",
+    "non_facility_price",
+    "facility_price",
+    "_filler_pos61",
+    "pctc_indicator",
+    "status_code",
+    "multiple_surgery_indicator",
+    "therapy_reduction_non_facility",
+    "therapy_reduction_facility",
+    "opps_indicator",
+    "opps_non_facility_price",
+    "opps_facility_price"
+  ],
+
+  "_field_notes": {
+    "calendar_year": "COBOL pos 2-5. Effective calendar year for payment amounts.",
+    "carrier_number": "COBOL pos 9-13. HCFA/CMS-assigned carrier identification number.",
+    "locality": "COBOL pos 17-18. Identification of pricing locality.",
+    "procedure_code": "COBOL pos 22-26. CPT or Level 2 HCPCS code.",
+    "modifier": "COBOL pos 30-31. Blank = global service; 26 = professional component; TC = technical component; 53 = terminated procedure (rare exception).",
+    "non_facility_price": "COBOL pos 35-44, format 9(7).99. Payment amount, non-facility setting. This is FEE_SCHD_PRICE per the client's field mapping.",
+    "facility_price": "COBOL pos 48-57, format 9(7).99. Payment amount, facility setting. This is POS_FEE_SCHD_PRICE per the client's field mapping.",
+    "_filler_pos61": "COBOL pos 61, x(1), unnamed filler in the PDF. Always a single blank/space in every row observed. Kept for positional integrity, not stored as a meaningful business field.",
+    "pctc_indicator": "COBOL pos 65. 0-9, see Attachment B in the layout PDF for the full code list (0=physician service, 1=diagnostic test w/ PC+TC, etc.).",
+    "status_code": "COBOL pos 69. A/B/C/D/E/F/G/H/I/J/M/N/P/R/T/X, see Attachment B. This is FEE_SCHD_TYPE_CODE per the client's field mapping.",
+    "multiple_surgery_indicator": "COBOL pos 73. 0/1/2/3/4/5/6/7/9, governs multiple-procedure payment reduction rules.",
+    "therapy_reduction_non_facility": "COBOL pos 77-86, format 9(7).99. 50% therapy reduction amount, office/non-institutional setting.",
+    "therapy_reduction_facility": "COBOL pos 90-99, format 9(7).99. 50% therapy reduction amount, institutional setting.",
+    "opps_indicator": "COBOL pos 103. 1 = subject to OPPS payment cap, 9 = not subject.",
+    "opps_non_facility_price": "COBOL pos 107-116, format 9(7).99. OPPS-capped non-facility amount.",
+    "opps_facility_price": "COBOL pos 120-129, format 9(7).99. OPPS-capped facility amount."
+  },
+
+  "_client_field_mapping_reference": "PROCEDURE_CODE=procedure_code, MDCR_CARRIER_ID=carrier_number, MDCR_FEE_SCHD_ID=locality, PCD_MODIFIER=modifier, PROCEDURE_FEE_YEAR=calendar_year, FEE_SCHD_PRICE=non_facility_price, POS_FEE_SCHD_PRICE=facility_price, FEE_SCHD_TYPE_CODE=status_code"
+}
